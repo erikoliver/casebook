@@ -1,0 +1,47 @@
+{
+  "id": "EF9A40EC-1195-4923-8F25-120794C299BD",
+  "grouping": "Examples",
+  "title": "After Hours at the Gallery",
+  "rules": "A table cannot be occupied. A TV cannot be occupied.",
+  "pages": [],
+  "people": [
+    {
+      "id": "312F8722-14F6-463E-B114-E38DC2A61C19",
+      "key": "A", "name": "Ada", "clue": "She was sitting in a chair.",
+      "role": "", "victim": false
+    },
+    {
+      "id": "5C75C47B-7B21-42A4-8B70-636B46E4FBA3",
+      "key": "B", "name": "Ben", "clue": "He was beside a TV.",
+      "role": "", "victim": false
+    },
+    {
+      "id": "04B79161-BA66-472E-8EFD-FB5CEBABAB40",
+      "key": "V", "name": "Val", "clue": "The victim. She was alone with the murderer.",
+      "role": "", "victim": true
+    }
+  ],
+  "boards": [
+    {
+      "id": "60882799-E311-4EB6-BB78-7F6EFCD87E62",
+      "name": "Gallery", "rows": 3, "cols": 3, "corners": [],
+      "labels": [
+        { "text": "Lobby", "x": 0.5, "y": 0.166667, "line": 1 },
+        { "text": "Studio", "x": 0.5, "y": 0.833333, "line": 3 }
+      ],
+      "cells": [
+        { "feature": "chair", "edges": {"2":"wall"} },
+        { "feature": "floor", "edges": {"2":"wall"} },
+        { "feature": "table", "edges": {"2":"wall"} },
+
+        { "feature": "tv", "edges": {"0":"wall"} },
+        { "feature": "carpet", "edges": {"0":"wall"} },
+        { "feature": "floor", "edges": {"0":"wall"} },
+
+        { "feature": "floor", "edges": {} },
+        { "feature": "floor", "edges": {} },
+        { "feature": "floor", "edges": {} }
+      ]
+    }
+  ]
+}

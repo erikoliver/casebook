@@ -1,0 +1,51 @@
+# macOS Finder metadata and resource forks
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon[]
+._*
+
+# macOS volume metadata
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# macOS network shares
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Local scratch files
+/scratch/
+
+# Xcode local state and signing material
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate
+*.mobileprovision
+*.p12
+
+# Local IDE settings and caches
+.idea/
+*.iml
+.fleet/
+.vscode/
+.cursor/
+.zed/
+.cache/
+.build/
+.swiftpm/xcode/xcuserdata/
+
+# Locally built Mac app and command-line tools
+/bin/
+
+# Local review data
+/Samples/
+*.casebook/

@@ -1,0 +1,17 @@
+version = 1
+
+[[annotations]]
+path = [
+    ".gitignore",
+    "Casebook.xcodeproj/project.pbxproj",
+    "Casebook.xcodeproj/LibraryTypes.plist",
+    "Casebook.xcodeproj/Bookmarks.entitlements",
+    "Casebook/Assets.xcassets/**",
+    "Casebook/RoomDivider.mlpackage/**",
+    "Casebook/CellOccupancy.mlpackage/**",
+    "Casebook/CellObject.mlpackage/**",
+    "README.md",
+    "docs/**",
+]
+SPDX-FileCopyrightText = "(C) 2026 Erik Oliver"
+SPDX-License-Identifier = "Apache-2.0"

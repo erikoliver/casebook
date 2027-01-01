@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casebook • Map artwork</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1160px;margin:auto;padding:28px 20px 70px;background:#f7f5ee;color:#193138;font:15px/1.5 system-ui}
+h1{font:bold 40px Georgia;margin:4px 0 8px}
+h2{font:bold 24px Georgia;margin:26px 0 12px}
+a{color:#16655c;text-decoration:none}a:hover{text-decoration:underline}
+small{font-weight:700;letter-spacing:.14em;color:#26675d}
+body{--unit:clamp(54px,10vw,72px)}
+section{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+article{background:white;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;max-width:100%;min-width:0;flex:auto;padding:14px 10px;font-size:14px}
+.art{display:flex;align-items:center;justify-content:center;max-width:100%;margin-bottom:5px}
+.art>*{width:calc(var(--unit)*var(--cols,1));height:calc(var(--unit)*var(--rows,1));object-fit:contain;flex:none}
+.art .single{width:var(--unit);height:var(--unit);align-self:flex-start}
+.art{position:relative}
+.art.grid:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px #19313844;
+background:linear-gradient(to right,#19313844 1px,transparent 1px),linear-gradient(to bottom,#19313844 1px,transparent 1px);
+background-size:var(--unit) var(--unit);background-position:0 0}
+.art.clock:after{top:calc(var(--unit)*4)}.art.tower:after{top:calc(var(--unit)*4.75)}.art.wings:after{background-position:0 calc(var(--unit)*.25)}
+.terrain{display:grid;grid-template-columns:repeat(2,1fr)}
+.terrain img,.art .part{width:var(--unit);height:var(--unit)}
+.loop{display:grid;grid-template-columns:repeat(3,1fr)}
+.loop img{width:var(--unit);height:var(--unit)}
+.files{font-size:12px;text-align:center;min-width:108px;overflow-wrap:anywhere;max-width:100%}
+@media(max-width:620px){h1{font-size:32px}}
+</style></head><body>
+<small>CASEBOOK &nbsp; / &nbsp; ART LIBRARY</small>
+<h1>Map artwork</h1>
+<section id="gallery"></section>
+<script src="catalog.js"></script>
+<script>
+const byId=id=>document.getElementById(id);
+const pic=k=>'<img alt="" src="'+icons[k]+'">';
+const link=k=>'<a href="'+icons[k]+'">'+k+'.png</a>';
+const cars=['car','car-2'];
+const cache={};
+const entries=[];
+function add(key,art,files,variant='',cols=1,rows=1){
+  const name=labels[key]??key;
+  entries.push({name,html:'<article><div class="art'+(cols>1||rows>1?' grid':'')+(key==='jet'?' wings':key==='eiffelTower'?' tower':key==='clockTower'?' clock':'')+'" style="--cols:'+cols+';--rows:'+rows+'">'+art+'</div><b>'+name+variant+'</b><div class="files">'+files.map(link).join(' · ')+'</div></article>'});
+}
+for(const [name,url] of Object.entries(markers)){
+  add(name,'<img alt="" src="'+url+'">',[]);
+}
+for(const file of Object.keys(icons)){
+  if(/-(paint|trim|stern|middle|bow)$/.test(file)||['table','carpet','tracks','tracks-turn','conveyorBelt','conveyorBelt-turn'].includes(file))continue;
+  const [key,span]=file.split('-');
+  if(key==='driveInScreen'){add(key,pic(file),[file],'',1,3);continue}
+  if(key==='sphinx'){add(key,pic(file),[file],'',2,4);continue}
+  if(['rocket','clockTower','eiffelTower'].includes(key)){add(key,pic(file),[file],'',key==='eiffelTower'?4:2,key==='eiffelTower'?7.75:key==='clockTower'?7:3);continue}
+  if(key==='float'){add(key,pic(file),[file],span==='bird'?' · Gull':' · Turtle',4,2);continue}
+  if(['lava','sand','path','waves'].includes(key)){add(key,'<div class="terrain">'+pic(key).repeat(4)+'</div>',[file],'',2,2);continue}
+  const size=['mammoth','windmill','telescope','well','elephant','oilDerrick'].includes(key)?2:1;
+  add(key,pic(file),[file],'',Number(span)||size,key==='jet'?1.5:size);
+}
+for(const prefix of ['boat','dragon']){
+  const parts=['stern','middle','bow'].map(p=>prefix+'-'+p);
+  add('boat',parts.map(k=>pic(k).replace('<img ','<img class="part" ')).join(''),parts,prefix==='dragon'?' · Dragon boat':' · Joined',3,1);
+}
+for(const key of ['tracks','conveyorBelt']){
+  const turn=degrees=>'<img alt="" src="'+icons[key+'-turn']+'" style="transform:rotate('+degrees+'deg)">';
+  add(key,'<div class="loop">'+turn(-90)+pic(key)+turn(0)+turn(180)+pic(key)+turn(90)+'</div>',
+    [key,key+'-turn'],'',3,2);
+}
+cars.forEach((k,i)=>add('car','<canvas id="view'+i+'" width="'+(i?512:256)+'" height="256"></canvas>',[k+'-paint',k+'-trim'],i?' · Pair':'',i?2:1));
+for(const key of ['table','carpet']){
+  const table=key==='table';
+  const single=shape(shapes[0],table).replace('<svg ','<svg class="single" ');
+  add(key,single+shape(shapes.find(s=>s.name==='Corner'),table).replace('<svg ','<svg style="--cols:2" '),icons[key]?[key]:[],'',3,2);
+}
+entries.sort((a,b)=>a.name.localeCompare(b.name,'en'));
+byId('gallery').innerHTML=entries.map(e=>e.html).join('');
+function shape(s,table,prefix=""){
+  const fill=table?palette.table:palette.carpet, edge=table?palette.tableEdge:palette.carpetEdge;
+  const id=prefix+(table?'t':'c')+s.name;
+  const tile=table?icons.table:icons.carpet;
+  const base=table?'<path fill="'+edge+'" d="'+s.legs+'"/><path fill="'+edge+'" transform="translate(0 6)" d="'+s.table+'"/>':'<path fill="'+edge+'" stroke="'+edge+'" stroke-width="3" d="'+s.carpet+'"/>';
+  const path=table?s.table:s.trim;
+  const pattern=tile?'<defs><pattern id="'+id+'" width="100" height="100" patternUnits="userSpaceOnUse"><image href="'+tile+'" width="100" height="100"/></pattern></defs>':'';
+  return '<svg viewBox="0 0 '+s.width+' '+s.height+'">'+pattern+'<g opacity="'+(table?1:0.64)+'">'+base+'<path fill="'+fill+'" stroke="'+(table?edge:fill)+'" stroke-width="'+(table?3:1)+'" d="'+path+'"/>'+(tile?'<path fill="url(#'+id+')" d="'+path+'"/>':'')+'</g></svg>';
+}
+function draw(){
+  cars.forEach((k,i)=>{
+    const mask=cache[k+'-paint'],trim=cache[k+'-trim'];
+    if(!mask?.naturalWidth||!trim?.naturalWidth)return;
+    const c=byId('view'+i),g=c.getContext('2d');
+    g.clearRect(0,0,c.width,c.height);g.drawImage(mask,0,0,c.width,c.height);
+    g.globalCompositeOperation='source-in';g.fillStyle=palette.car;g.fillRect(0,0,c.width,c.height);
+    g.globalCompositeOperation='source-over';g.drawImage(trim,0,0,c.width,c.height);
+  });
+}
+for(const name of cars)for(const part of ['paint','trim']){
+  const key=name+'-'+part, img=cache[key]=new Image();img.onload=draw;img.src=icons[key];
+}
+</script></body></html>
